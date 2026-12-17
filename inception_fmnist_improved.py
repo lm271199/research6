@@ -1,18 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-实验 6 改进版：用 ImageNet 预训练的 Inception-v3 微调分类 Fashion-MNIST
+实验 6 ：用 ImageNet 预训练的 Inception-v3 微调分类 Fashion-MNIST
 
-相对原 inception.py 的改进：
-  1. 加上与 Inception_V3_Weights.DEFAULT 配套的 Normalize（原来完全没有归一化）；
-     Resize 直接到 299，不裁掉服饰图像边缘。
-  2. 修掉注释与代码不符的 "仅取 n %"：统一用 --ratio 控制，并打印真实样本数。
-  3. 改用分层抽样，保证 10 个类别在小样本里均衡，测试准确率更稳定可比较。
-  4. 训练时把辅助分类器 aux_logits 的交叉熵按 0.4 权重计入损失。
-  5. 评估损失按样本数加权（reduction='sum' / 样本数），不再按 batch 数平均。
-  6. 固定 Python / NumPy / Torch / CUDA 全部种子，结果可复现。
-  7. 提供 --head-only：冻结主干并同时冻结 BN 统计，小样本下更稳、更省显存。
-  8. 参数化 ratio / epochs / batch-size / lr / device，Windows 下 num_workers=0 安全。
-  9. torchsummary、画曲线均为可选；自动保存最优权重到脚本同目录。
+
 
 运行示例：
     python inception_fmnist_improved.py
@@ -39,7 +29,7 @@ CLASS_NAMES = (
     "T-shirt", "Trouser", "Pullover", "Dress", "Coat",
     "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot",
 )
-AUX_LOSS_WEIGHT = 0.4  # 原论文中辅助分类器的损失权重
+AUX_LOSS_WEIGHT = 0.4
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
