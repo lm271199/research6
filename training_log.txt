@@ -1,0 +1,19 @@
+device=cpu  weights=Inception_V3_Weights.DEFAULT
+train=600  test=100  ratio=0.01
+mode=head-only (frozen backbone)  trainable_params=28,180
+epoch 00: train_loss=2.2706 test_loss=2.1475 acc=0.3100  *
+epoch 01: train_loss=2.0453 test_loss=1.9616 acc=0.5000  *
+epoch 02: train_loss=1.8662 test_loss=1.7978 acc=0.6200  *
+epoch 03: train_loss=1.6902 test_loss=1.6595 acc=0.7100  *
+epoch 04: train_loss=1.5511 test_loss=1.5418 acc=0.7100
+epoch 05: train_loss=1.4114 test_loss=1.4428 acc=0.6800
+epoch 06: train_loss=1.3141 test_loss=1.3572 acc=0.7300  *
+epoch 07: train_loss=1.2313 test_loss=1.2845 acc=0.7400  *
+epoch 08: train_loss=1.1343 test_loss=1.2262 acc=0.7400
+epoch 09: train_loss=1.0810 test_loss=1.1703 acc=0.7700  *
+best acc=0.7700
+accs=[0.31, 0.5, 0.62, 0.71, 0.71, 0.68, 0.73, 0.74, 0.74, 0.77]
+train_losses=[2.2706, 2.0453, 1.8662, 1.6902, 1.5511, 1.4114, 1.3141, 1.2313, 1.1343, 1.081]
+test_losses=[2.1475, 1.9616, 1.7978, 1.6595, 1.5418, 1.4428, 1.3572, 1.2845, 1.2262, 1.1703]
+saved figure: D:\workboody-data\2026-12-17-13-27-06\accuracy_curve.png
+saved figure: D:\workboody-data\2026-12-17-13-27-06\loss_curve.png
